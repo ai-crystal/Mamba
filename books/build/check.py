@@ -379,7 +379,9 @@ def check_pdfs(rep: Report, meta_by_book: dict[str, dict]) -> None:
         for i in body:
             page = doc[i]
             band = pymupdf.Rect(0, page.rect.height - 36, page.rect.width, page.rect.height)
-            if str(i + 1) not in {w[4] for w in page.get_text("words", clip=band)}:
+            # 只要求页脚有数字：书的页码可能从正文重新起算，与物理页差几页
+            words = {w[4] for w in page.get_text("words", clip=band)}
+            if not any(w.strip("·-— ").isdigit() for w in words):
                 missing += 1
         doc.close()
         if missing > max(1, len(body) // 12):
