@@ -73,7 +73,7 @@
 | 正规矩阵 | normal matrix | 满足 $AA^{*}=A^{*}A$ 的矩阵，可被酉矩阵稳定对角化 |
 | 正规加低秩 | normal plus low-rank (NPLR) | 把 $A$ 写成酉对角化部分 + 低秩修正的形式，S4 参数化 |
 | 对角加低秩 | diagonal plus low-rank (DPLR) | NPLR 共轭后的形式，$A=\Lambda-PQ^{*}$ |
-| 条件数 | condition number | $\kappa(V)=\|V\|\|V^{-1}\|$，衡量对角化在浮点下是否可靠 |
+| 条件数 | condition number | $\kappa(V)=\Vert{}V\Vert{}\Vert{}V^{-1}\Vert{}$，衡量对角化在浮点下是否可靠 |
 | 谱定理 | spectral theorem | 正规矩阵可被酉矩阵对角化的定理 |
 | 生成函数 | generating function (SSMGF) | $\hat K(z)=C^{*}(I-Az)^{-1}B$，把卷积核转到"求逆"而非"求幂" |
 | 柯西矩阵 | Cauchy matrix | 见"柯西核" |

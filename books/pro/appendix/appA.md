@@ -22,7 +22,7 @@
 对任意方阵 $M\in\mathbb{R}^{N\times N}$（或 $\mathbb{C}^{N\times N}$），矩阵指数定义为幂级数
 
 $$
-\exp(M) \;=\; e^{M} \;=\; \sum_{k=0}^{\infty}\frac{M^{k}}{k!} \;=\; I + M + \frac{M^{2}}{2!} + \frac{M^{3}}{3!} + \cdots
+\exp(M) \thickspace{}=\thickspace{} e^{M} \thickspace{}=\thickspace{} \sum_{k=0}^{\infty}\frac{M^{k}}{k!} \thickspace{}=\thickspace{} I + M + \frac{M^{2}}{2!} + \frac{M^{3}}{3!} + \cdots
 \tag{A.1}
 $$
 
@@ -36,7 +36,7 @@ $$
 
 推导：逐项求导 $\frac{d}{dt}\sum_k \frac{t^kM^{k}}{k!}=\sum_{k\ge1}\frac{t^{k-1}M^{k}}{(k-1)!}=M\sum_{k\ge0}\frac{t^{k}M^{k}}{k!}$。左右两种乘法顺序都对，正是因为 $M$ 与自己的多项式可交换。这一步是 A.2 积分因子法的前提。
 
-举一个能一眼看懂的例子：若 $M=\operatorname{diag}(a,b)$，则 $e^{M}=\operatorname{diag}(e^{a},e^{b})$；若 $M=\begin{bmatrix}0&-\theta\\ \theta&0\end{bmatrix}$（一个 $2\times2$ 旋转生成元），则 $e^{tM}=\begin{bmatrix}\cos t\theta&-\sin t\theta\\ \sin t\theta&\cos t\theta\end{bmatrix}$，即反对称矩阵的指数是旋转矩阵。这个例子后面在 A.11 会被反复用到：它解释了为什么复数/旋转动力学需要非实数的特征值，也是 Mamba-3 复值状态的数学根源。
+举一个能一眼看懂的例子：若 $M=\operatorname{diag}(a,b)$，则 $e^{M}=\operatorname{diag}(e^{a},e^{b})$；若 $M=\begin{bmatrix}0&-\theta\cr  \theta&0\end{bmatrix}$（一个 $2\times2$ 旋转生成元），则 $e^{tM}=\begin{bmatrix}\cos t\theta&-\sin t\theta\cr  \sin t\theta&\cos t\theta\end{bmatrix}$，即反对称矩阵的指数是旋转矩阵。这个例子后面在 A.11 会被反复用到：它解释了为什么复数/旋转动力学需要非实数的特征值，也是 Mamba-3 复值状态的数学根源。
 
 ### 关键性质
 
@@ -49,7 +49,7 @@ $$
 - 逆：$e^{M}$ 永远可逆，且 $(e^{M})^{-1}=e^{-M}$。
 - 行列式与迹：
   $$
-  \det\!\big(e^{M}\big) = e^{\operatorname{tr}(M)}.
+  \det\negthinspace{}\big(e^{M}\big) = e^{\operatorname{tr}(M)}.
   \tag{A.2}
   $$
   右边是标量的指数。这条性质在稳定性分析里很有用：$\det e^{M}>0$ 恒成立，说明矩阵指数永远把"体积"按 $e^{\operatorname{tr}M}$ 倍地缩放，绝不翻转方向。
@@ -59,7 +59,7 @@ $$
   \tag{A.3}
   $$
   也就是说：对角矩阵的矩阵指数就是对每个对角元取标量指数。这是全套 SSM 算法里唯一"平凡可算"的情形，所以后面所有模型都在拼命把问题归约到它。对实数 $\lambda$，$e^{\lambda}>0$ 恒成立——这一点直接解释了为什么"只用实特征值的对角 SSM"学不出旋转动力学（见 A.7 与 A.11）。
-- 若 $M$ 是分块对角 $\operatorname{Block}(\{M_i\})$，则 $e^{M}=\operatorname{Block}(\{e^{M_i}\})$。Mamba-3 的复值状态正是靠这条性质，把 $N/2$ 个复数坐标拆成 $N/2$ 个 $2\times2$ 旋转块（见 A.11）。
+- 若 $M$ 是分块对角 $\operatorname{Block}(\lbrace{}M_i\rbrace{})$，则 $e^{M}=\operatorname{Block}(\lbrace{}e^{M_i}\rbrace{})$。Mamba-3 的复值状态正是靠这条性质，把 $N/2$ 个复数坐标拆成 $N/2$ 个 $2\times2$ 旋转块（见 A.11）。
 
 ### 在 SSM 语境下的意义
 
@@ -108,19 +108,19 @@ $$
 在区间 $[t_k,\ t_k+\Delta]$ 上积分，并用 ZOH 假设把 $u(t)$ 换成常数 $u_k$：
 
 $$
-e^{-(t_k+\Delta)A}x(t_k+\Delta) - e^{-t_kA}x(t_k) = \left(\int_{t_k}^{t_k+\Delta} e^{-tA}\,dt\right) B u_k.
+e^{-(t_k+\Delta)A}x(t_k+\Delta) - e^{-t_kA}x(t_k) = \left(\int_{t_k}^{t_k+\Delta} e^{-tA}\thinspace{}dt\right) B u_k.
 $$
 
 两边左乘 $e^{(t_k+\Delta)A}$，令 $\tau=t-t_k$：
 
 $$
-x_{k+1} = e^{\Delta A}x_k + \left(\int_{0}^{\Delta} e^{\tau A}\,d\tau\right) B\, u_k.
+x_{k+1} = e^{\Delta A}x_k + \left(\int_{0}^{\Delta} e^{\tau A}\thinspace{}d\tau\right) B\thinspace{} u_k.
 $$
 
 于是得到
 
 $$
-\boxed{\ \bar A = e^{\Delta A}, \qquad \bar B = \left(\int_{0}^{\Delta} e^{\tau A}\,d\tau\right) B.\ }
+\boxed{\ \bar A = e^{\Delta A}, \qquad \bar B = \left(\int_{0}^{\Delta} e^{\tau A}\thinspace{}d\tau\right) B.\ }
 \tag{A.6}
 $$
 
@@ -129,7 +129,7 @@ $$
 当 $A$ 可逆时，可以对积分项做一次换元。
 
 $$
-A\int_{0}^{\Delta} e^{\tau A}\,d\tau = \int_{0}^{\Delta} A e^{\tau A}\,d\tau = \int_{0}^{\Delta}\frac{d}{d\tau}e^{\tau A}\,d\tau = e^{\Delta A}-I,
+A\int_{0}^{\Delta} e^{\tau A}\thinspace{}d\tau = \int_{0}^{\Delta} A e^{\tau A}\thinspace{}d\tau = \int_{0}^{\Delta}\frac{d}{d\tau}e^{\tau A}\thinspace{}d\tau = e^{\Delta A}-I,
 $$
 
 两边左乘 $A^{-1}$ 得到
@@ -139,12 +139,12 @@ $$
 \tag{A.7}
 $$
 
-$A$ 奇异时（$A^{-1}$ 不存在）不能用 (A.7)。但 (A.6) 里的积分 $\int_0^{\Delta}e^{\tau A}\,d\tau$ 本身永远有定义（级数形式 $\sum_{k\ge0}\frac{\Delta^{k+1}A^{k}}{(k+1)!}$ 对任何 $A$ 都收敛），所以正确做法是直接算这个积分，或把它写成矩阵函数 $\varphi_1(\Delta A)\cdot\Delta$，其中 $\varphi_1(z)=(e^{z}-1)/z$ 在 $z=0$ 处解析地取极限 $1$。实践中，对角 SSM 只有一个标量 $a$，若 $a\approx0$ 就用级数或 $\varphi_1$ 展开，避免除零。
+$A$ 奇异时（$A^{-1}$ 不存在）不能用 (A.7)。但 (A.6) 里的积分 $\int_0^{\Delta}e^{\tau A}\thinspace{}d\tau$ 本身永远有定义（级数形式 $\sum_{k\ge0}\frac{\Delta^{k+1}A^{k}}{(k+1)!}$ 对任何 $A$ 都收敛），所以正确做法是直接算这个积分，或把它写成矩阵函数 $\varphi_1(\Delta A)\cdot\Delta$，其中 $\varphi_1(z)=(e^{z}-1)/z$ 在 $z=0$ 处解析地取极限 $1$。实践中，对角 SSM 只有一个标量 $a$，若 $a\approx0$ 就用级数或 $\varphi_1$ 展开，避免除零。
 
 一个直观对照：HiPPO 论文 Appendix B.3 把 ZOH 记作
 
 $$
-c(t+\Delta t) = e^{\Delta t A}c(t) + \left(\int_{\tau=0}^{\Delta t}e^{\tau A}\,d\tau\right)B f(t),
+c(t+\Delta t) = e^{\Delta t A}c(t) + \left(\int_{\tau=0}^{\Delta t}e^{\tau A}\thinspace{}d\tau\right)B f(t),
 $$
 
 并明确写出"A 可逆时"才能化简成 $A^{-1}(e^{\Delta tA}-I)B$。
@@ -152,12 +152,12 @@ $$
 ### 关键性质与取舍
 
 - ZOH 对分段常数输入是精确的（零误差），但对光滑输入有一阶偏差，且缺少对区间右端点的信息。
-- ZOH 的离散矩阵 $\bar A=e^{\Delta A}$ 永远可逆，谱在 $e^{\Delta\,(\text{左半平面})}$ 内，因此连续稳定必然带来离散稳定。
+- ZOH 的离散矩阵 $\bar A=e^{\Delta A}$ 永远可逆，谱在 $e^{\Delta\thinspace{}(\text{左半平面})}$ 内，因此连续稳定必然带来离散稳定。
 - 代价是 $e^{\Delta A}$ 一般无法解析计算：$A$ 是 DPLR 时，S4 只能通过"把 ZOH 换成双线性"来绕开（见 A.3），这也是 S4 与 Mamba 在实现细节上的一个著名分歧。
 
 ### 与 Euler 系列的对比
 
-ZOH 不是唯一选择。HiPPO 论文 Appendix B.3 把"如何近似 $\int_t^{t+\Delta}f(s,c(s))\,ds$"列成一张表（式 (12)）：
+ZOH 不是唯一选择。HiPPO 论文 Appendix B.3 把"如何近似 $\int_t^{t+\Delta}f(s,c(s))\thinspace{}ds$"列成一张表（式 (12)）：
 
 - 前向 Euler：取左端点，$c_{k+1}=(I+\Delta A)c_k+\Delta B f_k$。一阶精确，显式，很可能不稳定。
 - 后向 Euler：取右端点，$c_{k+1}=(I-\Delta A)^{-1}c_k+\Delta(I-\Delta A)^{-1}Bf_k$。隐式，比前向稳定。
@@ -193,7 +193,7 @@ $$
 
 ### 推导思路
 
-回到精确积分式 $x(t+\Delta)-x(t)=\int_t^{t+\Delta}\big(Ax+Bu\big)\,ds$，用梯形法近似右端积分：
+回到精确积分式 $x(t+\Delta)-x(t)=\int_t^{t+\Delta}\big(Ax+Bu\big)\thinspace{}ds$，用梯形法近似右端积分：
 
 $$
 x_{k+1}-x_k \approx \frac{\Delta}{2}\Big(A x_{k+1}+Bu_{k+1} + A x_k + B u_k\Big).
@@ -235,7 +235,7 @@ S4 的全部闭式算法都建立在双线性之上：只有 $I\pm\tfrac{\Delta}
 设 $A\in\mathbb{R}^{N\times N}$ 可逆，$U,V\in\mathbb{R}^{N\times p}$ 是低秩因子（$p\ll N$）。则当 $A$ 与 $A+UV^{*}$ 均可逆时，$I_p+V^{*}A^{-1}U\in\mathbb{R}^{p\times p}$ 也可逆，且
 
 $$
-(A+UV^{*})^{-1} \;=\; A^{-1} - A^{-1}U\big(I_p+V^{*}A^{-1}U\big)^{-1}V^{*}A^{-1}.
+(A+UV^{*})^{-1} \thickspace{}=\thickspace{} A^{-1} - A^{-1}U\big(I_p+V^{*}A^{-1}U\big)^{-1}V^{*}A^{-1}.
 \tag{A.9}
 $$
 
@@ -249,12 +249,12 @@ $$
 
 $$
 \begin{aligned}
-&(A+UV^{*})\Big[A^{-1}-A^{-1}UM^{-1}V^{*}A^{-1}\Big]\\
-=\;& \underbrace{AA^{-1}}_{I} - \underbrace{AA^{-1}}_{I}UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - UV^{*}A^{-1}UM^{-1}V^{*}A^{-1}\\
-=\;& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - U\underbrace{(V^{*}A^{-1}U)}_{M-I}M^{-1}V^{*}A^{-1}\\
-=\;& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - U\big(M-I\big)M^{-1}V^{*}A^{-1}\\
-=\;& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - U\big(I-M^{-1}\big)V^{*}A^{-1}\\
-=\;& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - UV^{*}A^{-1} + UI M^{-1}V^{*}A^{-1} = I.
+&(A+UV^{*})\Big[A^{-1}-A^{-1}UM^{-1}V^{*}A^{-1}\Big]\cr 
+=\thickspace{}& \underbrace{AA^{-1}}_{I} - \underbrace{AA^{-1}}_{I}UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - UV^{*}A^{-1}UM^{-1}V^{*}A^{-1}\cr 
+=\thickspace{}& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - U\underbrace{(V^{*}A^{-1}U)}_{M-I}M^{-1}V^{*}A^{-1}\cr 
+=\thickspace{}& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - U\big(M-I\big)M^{-1}V^{*}A^{-1}\cr 
+=\thickspace{}& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - U\big(I-M^{-1}\big)V^{*}A^{-1}\cr 
+=\thickspace{}& I - UM^{-1}V^{*}A^{-1} + UV^{*}A^{-1} - UV^{*}A^{-1} + UI M^{-1}V^{*}A^{-1} = I.
 \end{aligned}
 $$
 
@@ -285,7 +285,7 @@ S4 的 Theorem 1 说：所有 HiPPO 矩阵都可以写成 NPLR 形式 $A=V\Lambd
 接下来的计算会遇到 $(\tfrac{2}{\Delta}\tfrac{1-z}{1+z}I-\Lambda+PQ^{*})^{-1}$ 这种带低秩项的逆。Woodbury 一步把它变成 "对角逆 + 标量修正"，这才有了 S4 论文 Algorithm 1 第 3 行的单个标量除法（$r=1$ 时 $1+k_{11}(\omega)$ 是标量）：
 
 $$
-\hat K(\omega) \leftarrow \frac{2}{1+\omega}\Big[\,k_{00}(\omega)-k_{01}(\omega)\big(1+k_{11}(\omega)\big)^{-1}k_{10}(\omega)\,\Big].
+\hat K(\omega) \leftarrow \frac{2}{1+\omega}\Big[\thinspace{}k_{00}(\omega)-k_{01}(\omega)\big(1+k_{11}(\omega)\big)^{-1}k_{10}(\omega)\thinspace{}\Big].
 $$
 
 ### 一个具体的 DPLR 求逆例子
@@ -293,7 +293,7 @@ $$
 取 $N=2$、$\Lambda=\operatorname{diag}(\lambda_1,\lambda_2)$、$P,Q\in\mathbb{R}^{2\times1}$（$r=1$），则 $I_1+Q^{\top}\Lambda^{-1}P$ 只是一个标量，于是
 
 $$
-(\Lambda-PQ^{\top})^{-1}=\Lambda^{-1}+\frac{\Lambda^{-1}P\,Q^{\top}\Lambda^{-1}}{1+Q^{\top}\Lambda^{-1}P}.
+(\Lambda-PQ^{\top})^{-1}=\Lambda^{-1}+\frac{\Lambda^{-1}P\thinspace{}Q^{\top}\Lambda^{-1}}{1+Q^{\top}\Lambda^{-1}P}.
 $$
 
 完全不需要 $2\times2$ 求逆，只需两次对角缩放与一个标量除法。这与 S4 论文 Algorithm 1 中出现的 $(1+k_{11}(\omega))^{-1}$ 是同一件事：$r=1$ 时低秩修正就是一个标量除法。这就是为什么 S4 选 $r=1,2$ 而不是一般的 $r$：修正的代价随 $r$ 只有 $O(r^{3})$，$r$ 小则全程几乎免费。
@@ -322,7 +322,7 @@ $$
 - 朴素算法：直接做 $y_i=\sum_j \frac{x_j}{\omega_i-\lambda_j}$，需要 $O(MN)$ 次乘除，空间 $O(M+N)$。
 - 快速算法：S4 论文 Proposition 5 给出
   $$
-  \mathcal{C}(M,N) = \begin{cases} O(MN) & \text{朴素}\\ O\big((M+N)\log^{2}(M+N)\big) & \text{精确算术}\\ O\big((M+N)\log(M+N)\log\tfrac{1}{\varepsilon}\big) & \text{数值精度}\ \varepsilon \end{cases}
+  \mathcal{C}(M,N) = \begin{cases} O(MN) & \text{朴素}\cr  O\big((M+N)\log^{2}(M+N)\big) & \text{精确算术}\cr  O\big((M+N)\log(M+N)\log\tfrac{1}{\varepsilon}\big) & \text{数值精度}\ \varepsilon \end{cases}
   \tag{A.11}
   $$
   精确算法基于多项式求值/插值的快速算法（与 FFT 同源）；数值算法基于快速多极子方法（Fast Multipole Method, FMM），把远处的节点聚成"多极展开"，近处单独算，把 $O(MN)$ 降到近线性。
@@ -359,7 +359,7 @@ S4 论文 Appendix A 明确说：
 给定节点 $\lambda_0,\dots,\lambda_{N-1}$，范德蒙德矩阵（Vandermonde matrix）的元素为
 
 $$
-V_L(\Lambda)_{n,\ell} = \lambda_n^{\,\ell}, \qquad n\in[0,N-1],\ \ell\in[0,L-1].
+V_L(\Lambda)_{n,\ell} = \lambda_n^{\thinspace{}\ell}, \qquad n\in[0,N-1],\ \ell\in[0,L-1].
 \tag{A.12}
 $$
 
@@ -367,7 +367,7 @@ $$
 
 ### 关键性质
 
-- 与多项式求值的关系：$V_L(\Lambda)\,c$ 的第 $n$ 个分量就是多项式 $p(x)=\sum_{\ell}c_{\ell}x^{\ell}$ 在 $x=\lambda_n$ 处的值。因此"Vandermonde-向量乘法"＝"在 $N$ 个点上求一个 $L$ 次多项式的值"。
+- 与多项式求值的关系：$V_L(\Lambda)\thinspace{}c$ 的第 $n$ 个分量就是多项式 $p(x)=\sum_{\ell}c_{\ell}x^{\ell}$ 在 $x=\lambda_n$ 处的值。因此"Vandermonde-向量乘法"＝"在 $N$ 个点上求一个 $L$ 次多项式的值"。
 - 与离散傅里叶的关系：取 $\lambda_n=\omega^{n}$（单位根）就得到 DFT 矩阵；FFT 正是 {"快速多点求值"} 的特例。因此 Vandermonde 乘法也有 $O((N+L)\log^{2}(N+L))$ 的快速算法。
 - 位移秩（displacement rank）：Vandermonde 是典型的"结构化矩阵"——它本身稠密，但可以用 $O(N+L)$ 个参数表示（节点 $\lambda_n$ 加上 $c$）。原因很直接：整个 $N\times L$ 矩阵只由 $N$ 个节点和 $L$ 个系数决定。具体地，它对**位移算子** $\nabla(M)=M-ZMZ^{\top}$（$Z$ 为移位矩阵）具有低秩像，低秩位移方程正是快速乘法与快速求逆算法的来源。Vandermonde 与 Cauchy 是"姊妹结构"：两者可以互相转换，复杂度相同（S4D 论文 Sec 3.2）。
 - 与 DFT 的对应：当节点取单位根 $\lambda_n=\omega^{n}$ 时，$V_L(\Lambda)$ 的每一行就是一个傅里叶基，此时的 Vandermonde 乘法就是 DFT，可用 FFT 在 $O((N+L)\log L)$ 内完成。这解释了 S4 Algorithm 1 为什么最后一步是 `iFFT`：在频域取节点以后，生成函数在单位根上的取值本身就构成一次 DFT。
@@ -377,7 +377,7 @@ $$
 对角 SSM 里 $\bar A=\operatorname{diag}(\lambda_0,\dots,\lambda_{N-1})$，于是卷积核的第 $\ell$ 项是
 
 $$
-K_{\ell} = C\bar A^{\ell}\bar B = \sum_{n=0}^{N-1} C_n \lambda_n^{\ell} B_n = \big((B\odot C)\,V_L(\bar A)\big)_{\ell},
+K_{\ell} = C\bar A^{\ell}\bar B = \sum_{n=0}^{N-1} C_n \lambda_n^{\ell} B_n = \big((B\odot C)\thinspace{}V_L(\bar A)\big)_{\ell},
 \tag{A.13}
 $$
 
@@ -421,7 +421,7 @@ $$
 
 ### 为什么"条件数"是这里的关键
 
-一般矩阵若可对角化，写成 $A=V\Lambda V^{-1}$，但 $V$ 可能极其病态。定义 $V$ 的条件数 $\kappa(V)=\|V\|\,\|V^{-1}\|$。在相似变换 $A\mapsto V^{-1}AV$ 下特征值不变，但特征向量方向对扰动的敏感度由 $\kappa(V)$ 控制：非正规矩阵（$\kappa(V)$ 巨大）的伪谱会远远偏离特征值本身，扰动 $\varepsilon$ 会把特征值挪动 $\sim\varepsilon\cdot\|V\|\|V^{-1}\|$。当 $\kappa(V)\sim10^{80}$ 时，浮点运算（约 16 位有效数字）根本得不到有意义的对角化。
+一般矩阵若可对角化，写成 $A=V\Lambda V^{-1}$，但 $V$ 可能极其病态。定义 $V$ 的条件数 $\kappa(V)=\Vert{}V\Vert{}\thinspace{}\Vert{}V^{-1}\Vert{}$。在相似变换 $A\mapsto V^{-1}AV$ 下特征值不变，但特征向量方向对扰动的敏感度由 $\kappa(V)$ 控制：非正规矩阵（$\kappa(V)$ 巨大）的伪谱会远远偏离特征值本身，扰动 $\varepsilon$ 会把特征值挪动 $\sim\varepsilon\cdot\Vert{}V\Vert{}\Vert{}V^{-1}\Vert{}$。当 $\kappa(V)\sim10^{80}$ 时，浮点运算（约 16 位有效数字）根本得不到有意义的对角化。
 
 **正规矩阵的重要性**：正规矩阵可取 $V$ 为酉阵，$\kappa(V)=1$，这是完美条件数。所以"能否酉对角化"就是"能否数值稳定地对角化"。这就是 S4 论文的出发点：
 
@@ -432,7 +432,7 @@ $$
 HiPPO-LegS 矩阵（HiPPO 论文式 (2)、S4 论文式 (2)）是
 
 $$
-A_{nk} = \begin{cases} (2n+1)^{1/2}(2k+1)^{1/2} & n>k\\ n+1 & n=k\\ 0 & n<k \end{cases}
+A_{nk} = \begin{cases} (2n+1)^{1/2}(2k+1)^{1/2} & n>k\cr  n+1 & n=k\cr  0 & n<k \end{cases}
 \tag{A.16}
 $$
 
@@ -478,19 +478,19 @@ $$
 
 ### 两个方向的等价性
 
-方向一（Lemma 3.3）：SSS $\Rightarrow$ 半可分。这是一个纯构造性证明。考虑任意一个三角外的子块 $M_{j:j',\,i':i}$，其中 $j'>j\ge i>i'$。它的每一行（行指标 $r\in[j,j')$）写为
+方向一（Lemma 3.3）：SSS $\Rightarrow$ 半可分。这是一个纯构造性证明。考虑任意一个三角外的子块 $M_{j:j',\thinspace{}i':i}$，其中 $j'>j\ge i>i'$。它的每一行（行指标 $r\in[j,j')$）写为
 
 $$
-M_{r,\,i'} = C_r^{\top}A_r\cdots A_{i'+1}B_{i'} = \big(C_r^{\top}A_{r:j}\big)\,A_{j:i-1}\,\big(A_{i-1:i'}B_{i'}\big).
+M_{r,\thinspace{}i'} = C_r^{\top}A_r\cdots A_{i'+1}B_{i'} = \big(C_r^{\top}A_{r:j}\big)\thinspace{}A_{j:i-1}\thinspace{}\big(A_{i-1:i'}B_{i'}\big).
 $$
 
 把所有行堆起来，整个子块分解为
 
 $$
-M_{j:j',\,i':i} =
-\underbrace{\begin{bmatrix} C_j^{\top}A_{j:j}\\ \vdots\\ C_{j'-1}^{\top}A_{j'-1:j}\end{bmatrix}}_{(j'-j)\times N}
-\;\underbrace{A_{j:i-1}\vphantom{\begin{bmatrix}\\\end{bmatrix}}}_{N\times N}
-\;\underbrace{\big[A_{i-1:i'}B_{i'}\ \cdots\ A_{i-1:i-1}B_{i-1}\big]}_{N\times(i-i')},
+M_{j:j',\thinspace{}i':i} =
+\underbrace{\begin{bmatrix} C_j^{\top}A_{j:j}\cr  \vdots\cr  C_{j'-1}^{\top}A_{j'-1:j}\end{bmatrix}}_{(j'-j)\times N}
+\thickspace{}\underbrace{A_{j:i-1}\vphantom{\begin{bmatrix}\cr \end{bmatrix}}}_{N\times N}
+\thickspace{}\underbrace{\big[A_{i-1:i'}B_{i'}\ \cdots\ A_{i-1:i-1}B_{i-1}\big]}_{N\times(i-i')},
 \tag{A.19}
 $$
 
@@ -538,7 +538,7 @@ $$
 乘法 $y=Mx$ 的第 $t$ 个分量是
 
 $$
-y_t = a_{t:0}x_0 + \cdots + a_{t:t-1}x_{t-1} + x_t = a_t\big(a_{t-1:0}x_0+\cdots+x_{t-1}\big)+x_t = a_t\,y_{t-1}+x_t.
+y_t = a_{t:0}x_0 + \cdots + a_{t:t-1}x_{t-1} + x_t = a_t\big(a_{t-1:0}x_0+\cdots+x_{t-1}\big)+x_t = a_t\thinspace{}y_{t-1}+x_t.
 \tag{A.21}
 $$
 
@@ -586,11 +586,11 @@ $$
 把每个时间步包成元素对 $c_k=(c_{k,a},c_{k,b}):=(\bar A,\ \bar B u_k)$，定义
 
 $$
-q_i\bullet q_j := \big(q_{j,a}\,q_{i,a},\ q_{j,a}\,q_{i,b}+q_{j,b}\big),
+q_i\bullet q_j := \big(q_{j,a}\thinspace{}q_{i,a},\ q_{j,a}\thinspace{}q_{i,b}+q_{j,b}\big),
 \tag{A.24}
 $$
 
-其中 $\,\cdot\,$ 是矩阵乘（或标量乘）、$+$ 是逐元素加。可以验证：
+其中 $\thinspace{}\cdot\thinspace{}$ 是矩阵乘（或标量乘）、$+$ 是逐元素加。可以验证：
 
 $$
 (\bar A^{s},\ \text{某个累积量})\bullet(\bar A^{t},\ \cdot)=(\bar A^{s}\bar A^{t},\ \bar A^{s}\cdot+\cdot),
@@ -621,9 +621,9 @@ $$
 
 $$
 \begin{aligned}
-x_1&=\bar Bu_1,\\
-x_2&=\bar A\bar Bu_1+\bar Bu_2,\\
-x_3&=\bar A^{2}\bar Bu_1+\bar A\bar Bu_2+\bar Bu_3,\\
+x_1&=\bar Bu_1,\cr 
+x_2&=\bar A\bar Bu_1+\bar Bu_2,\cr 
+x_3&=\bar A^{2}\bar Bu_1+\bar A\bar Bu_2+\bar Bu_3,\cr 
 x_4&=\bar A^{3}\bar Bu_1+\bar A^{2}\bar Bu_2+\bar A\bar Bu_3+\bar Bu_4.
 \end{aligned}
 $$
@@ -653,23 +653,23 @@ $$
 二维旋转矩阵 $R(\theta)$ 定义为
 
 $$
-R(\theta)=\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}.
+R(\theta)=\begin{bmatrix}\cos\theta & -\sin\theta\cr  \sin\theta & \cos\theta\end{bmatrix}.
 \tag{A.25}
 $$
 
 它把平面向量逆时针旋转 $\theta$。对比复数乘法：
 
 $$
-e^{i\theta}\,(u+iv) = (\cos\theta+i\sin\theta)(u+iv) = (u\cos\theta-v\sin\theta)+i(u\sin\theta+v\cos\theta).
+e^{i\theta}\thinspace{}(u+iv) = (\cos\theta+i\sin\theta)(u+iv) = (u\cos\theta-v\sin\theta)+i(u\sin\theta+v\cos\theta).
 $$
 
 把它写成实坐标向量 $\binom{u}{v}$，就得到作用：
 
 $$
-\binom{u}{v}\ \mapsto\ \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}\binom{u}{v}.
+\binom{u}{v}\ \mapsto\ \begin{bmatrix}\cos\theta & -\sin\theta\cr  \sin\theta & \cos\theta\end{bmatrix}\binom{u}{v}.
 $$
 
-于是：复数域上乘 $e^{i\theta}$ $=$ 实坐标下乘旋转矩阵 $R(\theta)$。这就是全部。把 $N/2$ 个复数坐标堆起来，就得到分块对角矩阵 $R_t=\mathrm{Block}\big(\{R(\Delta_t\theta_t[i])\}_{i=1}^{N/2}\big)$。
+于是：复数域上乘 $e^{i\theta}$ $=$ 实坐标下乘旋转矩阵 $R(\theta)$。这就是全部。把 $N/2$ 个复数坐标堆起来，就得到分块对角矩阵 $R_t=\mathrm{Block}\big(\lbrace{}R(\Delta_t\theta_t[i])\rbrace{}_{i=1}^{N/2}\big)$。
 
 ### 复值 SSM 到实值块对角旋转矩阵
 
@@ -682,7 +682,7 @@ $$
 在指数-Euler 离散化下，关键一步是展开 $e^{\Delta_t(A_t+i\theta_t)}=e^{\Delta_tA_t}\big(\cos(\Delta_t\theta_t)+i\sin(\Delta_t\theta_t)\big)$。对照 (A.25)，取实坐标 $h_t=(h_t,\hat h_t)\in\mathbb{R}^{2}$，就得到
 
 $$
-h_t = e^{\Delta_tA_t}\underbrace{\begin{bmatrix}\cos(\Delta_t\theta_t)&-\sin(\Delta_t\theta_t)\\ \sin(\Delta_t\theta_t)&\cos(\Delta_t\theta_t)\end{bmatrix}}_{R(\Delta_t\theta_t)}h_{t-1}+\Delta_t\binom{B_t}{\hat B_t}x_t.
+h_t = e^{\Delta_tA_t}\underbrace{\begin{bmatrix}\cos(\Delta_t\theta_t)&-\sin(\Delta_t\theta_t)\cr  \sin(\Delta_t\theta_t)&\cos(\Delta_t\theta_t)\end{bmatrix}}_{R(\Delta_t\theta_t)}h_{t-1}+\Delta_t\binom{B_t}{\hat B_t}x_t.
 $$
 
 结论：状态维 $N/2$ 的复值 SSM $\iff$ 状态维 $N$、转移矩阵为"标量衰减 $\times$ 分块对角旋转"的实值 SSM。这也直接说明了为什么只用实特征值学不出"旋转"（实 $e^{\lambda}>0$，只能沿数轴缩放），而复值/旋转就能（见 A.1 与 A.7）。
@@ -769,24 +769,24 @@ $$
 Legendre 多项式 $P_n(x)$ 是区间 $[-1,1]$ 上关于均匀测度 $\omega_{\text{leg}}=\mathbb{1}_{[-1,1]}$ 正交的多项式序列，满足
 
 $$
-\frac{2n+1}{2}\int_{-1}^{1}P_n(x)P_m(x)\,dx = \delta_{nm}, \qquad P_n(1)=1,\ P_n(-1)=(-1)^{n}.
+\frac{2n+1}{2}\int_{-1}^{1}P_n(x)P_m(x)\thinspace{}dx = \delta_{nm}, \qquad P_n(1)=1,\ P_n(-1)=(-1)^{n}.
 \tag{A.29}
 $$
 
-（HiPPO 论文 Appendix B.1.1 式 (5)。）它们可以通过对单项式基 $\{1,x,x^{2},\dots\}$ 做 Gram–Schmidt 得到，前面的系数 $\sqrt{2n+1}$ 只是归一化。
+（HiPPO 论文 Appendix B.1.1 式 (5)。）它们可以通过对单项式基 $\lbrace{}1,x,x^{2},\dots\rbrace{}$ 做 Gram–Schmidt 得到，前面的系数 $\sqrt{2n+1}$ 只是归一化。
 
 ### 移位与缩放的 Legendre
 
 要在区间 $[0,t]$（而非 $[-1,1]$）上正交，做一个线性代换 $x\mapsto\frac{2x}{t}-1$：
 
 $$
-\int_0^{t}(2n+1)P_n\!\left(\frac{2x}{t}-1\right)P_m\!\left(\frac{2x}{t}-1\right)\frac{dx}{t}=\delta_{nm}.
+\int_0^{t}(2n+1)P_n\negthinspace{}\left(\frac{2x}{t}-1\right)P_m\negthinspace{}\left(\frac{2x}{t}-1\right)\frac{dx}{t}=\delta_{nm}.
 $$
 
 由于 $\frac{1}{t}\mathbb{1}_{[0,t]}$ 对每个 $t$ 都是概率测度，归一化后的正交基就是
 
 $$
-\Big\{\sqrt{2n+1}\;P_n\!\Big(\frac{2x}{t}-1\Big)\Big\}_{n\ge0}.
+\Big\lbrace{}\sqrt{2n+1}\thickspace{}P_n\negthinspace{}\Big(\frac{2x}{t}-1\Big)\Big\rbrace{}_{n\ge0}.
 \tag{A.30}
 $$
 

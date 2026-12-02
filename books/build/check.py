@@ -222,6 +222,35 @@ def check_fences(rep: Report, path: Path) -> None:
         rep.err(f"{rel(path)}:{start} 代码块没有闭合")
 
 
+def check_math_escapes(rep: Report, path: Path) -> None:
+    """公式里不能出现“反斜杠 + ASCII 标点”。
+
+    站点是 marked → KaTeX：marked 会先把 \\, 当转义变成逗号、\\{ 变成左花括号，
+    公式到 KaTeX 手里就已经坏了（PDF 管线不受影响，所以只在站点上出错）。
+    规范写法：\\thinspace{}、\\lbrace{}、\\Vert{}、\\cr、\\textunderscore{}；
+    百分号移到公式外（$99$%）。
+    """
+    bad_tokens = ["\\\\", "\\,", "\\;", "\\!", "\\{", "\\}", "\\|", "\\_",
+                  "\\%", "\\#", "\\&", "\\^", "\\~"]
+    text = path.read_text(encoding="utf-8")
+    in_fence = False
+    for no, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence or "$" not in line:
+            continue
+        segs = re.findall(r"\$\$[^$]+\$\$|\$[^$]+\$", line)
+        for seg in segs:
+            for bad in bad_tokens:
+                if bad in seg:
+                    rep.warn(
+                        f"{rel(path)}:{no} 公式里有 {bad!r}，站点会把反斜杠吃掉；"
+                        "改用 \\thinspace{} / \\lbrace{} / \\Vert{} / \\cr / \\textunderscore{}，"
+                        "百分号移到公式外")
+                    break
+
+
 def check_images(rep: Report, name: str, path: Path) -> None:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
@@ -478,6 +507,7 @@ def main() -> int:
         for path in md_files(BOOKS_DIR / name):
             check_headings(rep, name, path)
             check_fences(rep, path)
+            check_math_escapes(rep, path)
             check_images(rep, name, path)
             check_cross_book(rep, name, path, forbidden_by_book.get(name, []))
             if path.parent.name in ("chapters", "front", "appendix"):
