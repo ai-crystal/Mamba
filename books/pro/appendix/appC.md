@@ -115,7 +115,7 @@ LTI SSM 等价于一次卷积；训练时可用 FFT 一次算出整段输出。�
 ### C.2.4 HiPPO-LegS 矩阵
 
 $$
-A_{nk}=\begin{cases}(2n+1)^{1/2}(2k+1)^{1/2} & n>k\cr  n+1 & n=k\cr  0 & n<k\end{cases},
+A_{nk}=\begin{cases}(2n+1)^{1/2}(2k+1)^{1/2} & n>k\cr n+1 & n=k\cr 0 & n<k\end{cases},
 \qquad B_n=(2n+1)^{1/2}
 $$
 
@@ -162,7 +162,7 @@ $$
 
 $$
 M_{ij}=\frac{1}{\omega_i-\lambda_j},\qquad
-\mathcal{C}(M,N)=\begin{cases}O(MN)&\text{朴素}\cr  O\big((M+N)\log^{2}(M+N)\big)&\text{精确}\end{cases}
+\mathcal{C}(M,N)=\begin{cases}O(MN)&\text{朴素}\cr O\big((M+N)\log^{2}(M+N)\big)&\text{精确}\end{cases}
 $$
 
 柯西矩阵定义与代价。（S4 论文 Definition 3、Proposition 5）
@@ -229,7 +229,7 @@ $$
 
 $$
 h_t=\alpha_t R_t h_{t-1}+\beta_t R_t B_{t-1}x_{t-1}+\gamma_t B_t x_t,\qquad
-R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\cr  \sin\theta&\cos\theta\end{bmatrix}
+R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\cr \sin\theta&\cos\theta\end{bmatrix}
 $$
 
 复值 SSM 的实等价形式：块对角旋转矩阵 + 标量衰减。（Mamba-3 论文 Proposition 2 式 (9)）

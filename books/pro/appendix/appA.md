@@ -36,7 +36,7 @@ $$
 
 推导：逐项求导 $\frac{d}{dt}\sum_k \frac{t^kM^{k}}{k!}=\sum_{k\ge1}\frac{t^{k-1}M^{k}}{(k-1)!}=M\sum_{k\ge0}\frac{t^{k}M^{k}}{k!}$。左右两种乘法顺序都对，正是因为 $M$ 与自己的多项式可交换。这一步是 A.2 积分因子法的前提。
 
-举一个能一眼看懂的例子：若 $M=\operatorname{diag}(a,b)$，则 $e^{M}=\operatorname{diag}(e^{a},e^{b})$；若 $M=\begin{bmatrix}0&-\theta\cr  \theta&0\end{bmatrix}$（一个 $2\times2$ 旋转生成元），则 $e^{tM}=\begin{bmatrix}\cos t\theta&-\sin t\theta\cr  \sin t\theta&\cos t\theta\end{bmatrix}$，即反对称矩阵的指数是旋转矩阵。这个例子后面在 A.11 会被反复用到：它解释了为什么复数/旋转动力学需要非实数的特征值，也是 Mamba-3 复值状态的数学根源。
+举一个能一眼看懂的例子：若 $M=\operatorname{diag}(a,b)$，则 $e^{M}=\operatorname{diag}(e^{a},e^{b})$；若 $M=\begin{bmatrix}0&-\theta\cr \theta&0\end{bmatrix}$（一个 $2\times2$ 旋转生成元），则 $e^{tM}=\begin{bmatrix}\cos t\theta&-\sin t\theta\cr \sin t\theta&\cos t\theta\end{bmatrix}$，即反对称矩阵的指数是旋转矩阵。这个例子后面在 A.11 会被反复用到：它解释了为什么复数/旋转动力学需要非实数的特征值，也是 Mamba-3 复值状态的数学根源。
 
 ### 关键性质
 
@@ -322,7 +322,7 @@ $$
 - 朴素算法：直接做 $y_i=\sum_j \frac{x_j}{\omega_i-\lambda_j}$，需要 $O(MN)$ 次乘除，空间 $O(M+N)$。
 - 快速算法：S4 论文 Proposition 5 给出
   $$
-  \mathcal{C}(M,N) = \begin{cases} O(MN) & \text{朴素}\cr  O\big((M+N)\log^{2}(M+N)\big) & \text{精确算术}\cr  O\big((M+N)\log(M+N)\log\tfrac{1}{\varepsilon}\big) & \text{数值精度}\ \varepsilon \end{cases}
+  \mathcal{C}(M,N) = \begin{cases} O(MN) & \text{朴素}\cr O\big((M+N)\log^{2}(M+N)\big) & \text{精确算术}\cr O\big((M+N)\log(M+N)\log\tfrac{1}{\varepsilon}\big) & \text{数值精度}\ \varepsilon \end{cases}
   \tag{A.11}
   $$
   精确算法基于多项式求值/插值的快速算法（与 FFT 同源）；数值算法基于快速多极子方法（Fast Multipole Method, FMM），把远处的节点聚成"多极展开"，近处单独算，把 $O(MN)$ 降到近线性。
@@ -432,7 +432,7 @@ $$
 HiPPO-LegS 矩阵（HiPPO 论文式 (2)、S4 论文式 (2)）是
 
 $$
-A_{nk} = \begin{cases} (2n+1)^{1/2}(2k+1)^{1/2} & n>k\cr  n+1 & n=k\cr  0 & n<k \end{cases}
+A_{nk} = \begin{cases} (2n+1)^{1/2}(2k+1)^{1/2} & n>k\cr n+1 & n=k\cr 0 & n<k \end{cases}
 \tag{A.16}
 $$
 
@@ -488,7 +488,7 @@ $$
 
 $$
 M_{j:j',\thinspace{}i':i} =
-\underbrace{\begin{bmatrix} C_j^{\top}A_{j:j}\cr  \vdots\cr  C_{j'-1}^{\top}A_{j'-1:j}\end{bmatrix}}_{(j'-j)\times N}
+\underbrace{\begin{bmatrix} C_j^{\top}A_{j:j}\cr \vdots\cr C_{j'-1}^{\top}A_{j'-1:j}\end{bmatrix}}_{(j'-j)\times N}
 \thickspace{}\underbrace{A_{j:i-1}\vphantom{\begin{bmatrix}\cr \end{bmatrix}}}_{N\times N}
 \thickspace{}\underbrace{\big[A_{i-1:i'}B_{i'}\ \cdots\ A_{i-1:i-1}B_{i-1}\big]}_{N\times(i-i')},
 \tag{A.19}
@@ -653,7 +653,7 @@ $$
 二维旋转矩阵 $R(\theta)$ 定义为
 
 $$
-R(\theta)=\begin{bmatrix}\cos\theta & -\sin\theta\cr  \sin\theta & \cos\theta\end{bmatrix}.
+R(\theta)=\begin{bmatrix}\cos\theta & -\sin\theta\cr \sin\theta & \cos\theta\end{bmatrix}.
 \tag{A.25}
 $$
 
@@ -666,7 +666,7 @@ $$
 把它写成实坐标向量 $\binom{u}{v}$，就得到作用：
 
 $$
-\binom{u}{v}\ \mapsto\ \begin{bmatrix}\cos\theta & -\sin\theta\cr  \sin\theta & \cos\theta\end{bmatrix}\binom{u}{v}.
+\binom{u}{v}\ \mapsto\ \begin{bmatrix}\cos\theta & -\sin\theta\cr \sin\theta & \cos\theta\end{bmatrix}\binom{u}{v}.
 $$
 
 于是：复数域上乘 $e^{i\theta}$ $=$ 实坐标下乘旋转矩阵 $R(\theta)$。这就是全部。把 $N/2$ 个复数坐标堆起来，就得到分块对角矩阵 $R_t=\mathrm{Block}\big(\lbrace{}R(\Delta_t\theta_t[i])\rbrace{}_{i=1}^{N/2}\big)$。
@@ -682,7 +682,7 @@ $$
 在指数-Euler 离散化下，关键一步是展开 $e^{\Delta_t(A_t+i\theta_t)}=e^{\Delta_tA_t}\big(\cos(\Delta_t\theta_t)+i\sin(\Delta_t\theta_t)\big)$。对照 (A.25)，取实坐标 $h_t=(h_t,\hat h_t)\in\mathbb{R}^{2}$，就得到
 
 $$
-h_t = e^{\Delta_tA_t}\underbrace{\begin{bmatrix}\cos(\Delta_t\theta_t)&-\sin(\Delta_t\theta_t)\cr  \sin(\Delta_t\theta_t)&\cos(\Delta_t\theta_t)\end{bmatrix}}_{R(\Delta_t\theta_t)}h_{t-1}+\Delta_t\binom{B_t}{\hat B_t}x_t.
+h_t = e^{\Delta_tA_t}\underbrace{\begin{bmatrix}\cos(\Delta_t\theta_t)&-\sin(\Delta_t\theta_t)\cr \sin(\Delta_t\theta_t)&\cos(\Delta_t\theta_t)\end{bmatrix}}_{R(\Delta_t\theta_t)}h_{t-1}+\Delta_t\binom{B_t}{\hat B_t}x_t.
 $$
 
 结论：状态维 $N/2$ 的复值 SSM $\iff$ 状态维 $N$、转移矩阵为"标量衰减 $\times$ 分块对角旋转"的实值 SSM。这也直接说明了为什么只用实特征值学不出"旋转"（实 $e^{\lambda}>0$，只能沿数轴缩放），而复值/旋转就能（见 A.1 与 A.7）。
