@@ -247,7 +247,7 @@ def check_math_escapes(rep: Report, path: Path) -> None:
                     rep.warn(
                         f"{rel(path)}:{no} 公式里有 {bad!r}，站点会把反斜杠吃掉；"
                         "改用 \\thinspace{} / \\lbrace{} / \\Vert{} / \\cr / \\textunderscore{}，"
-                        "百分号移到公式外")
+                        "百分号移到公式外；可跑 python _private/tools/normalize_math_escapes.py 批量替换")
                     break
 
 
