@@ -587,7 +587,8 @@ def stamp(pdf_path: Path, page_map: dict[str, int], chapter_titles: dict[str, st
     # 有附录时 appA.md 会排到 ch01.md 前面，页眉就会一直停在第一篇之前
     starts = sorted(((k, v) for k, v in page_map.items() if k not in ("BACK", "END")),
                     key=lambda kv: kv[1])
-    body_pages = [v for k, v in page_map.items() if k not in ("PRE", "BACK", "END")]
+    body_pages = [v for k, v in page_map.items()
+                  if k not in ("BACK", "END") and not k.startswith("PRE")]
     first_body = min(body_pages) if body_pages else 1
     font = r"C:\Windows\Fonts\simhei.ttf"
     grey = (0.55, 0.55, 0.55)
@@ -669,6 +670,14 @@ def collect(cfg: Book, node: str):
     if (cfg.front_dir / "preface.md").exists():
         entries.append(("chapter", "前言", "PRE"))
         titles["PRE"] = "前言"
+    # 前言之外的正文级前辅文（预备章等）也进目录，否则读者在 PDF 里找不到它
+    for f in cfg.struct["front"][1:]:
+        if f in ("copyright.md", "preface.md"):
+            continue
+        key = f"PRE{Path(f).stem.upper()}"
+        ftitle = md_title(cfg.front_dir / f)
+        entries.append(("chapter", ftitle, key))
+        titles[key] = ftitle
 
     for part in cfg.struct["parts"]:
         part_path = cfg.front_dir / part["file"]
@@ -722,10 +731,17 @@ def collect(cfg: Book, node: str):
 
     front_parts = [titlepage_html()]
     for f in cfg.struct["front"][1:]:
-        _, body = convert(cfg.front_dir / f, node, drop_h1=True)
+        ftitle, body = convert(cfg.front_dir / f, node, drop_h1=True)
         cls = "colophon" if f == "copyright.md" else ""
-        mk = '<span class="chmark">CHMARKPRE</span>' if f == "preface.md" else ""
-        front_parts.append(f'<section class="{cls} page-break">{mk}{body}</section>')
+        if f == "preface.md":
+            mk, head = '<span class="chmark">CHMARKPRE</span>', ""
+        elif f == "copyright.md":
+            mk, head = "", ""
+        else:
+            key = f"PRE{Path(f).stem.upper()}"
+            mk = f'<span class="chmark">CHMARK{key}</span>'
+            head = f'<h1 class="chapter-title">{html.escape(ftitle)}</h1>'
+        front_parts.append(f'<section class="{cls} page-break">{mk}{head}{body}</section>')
 
     back_body = ""
     for f in cfg.struct.get("back", []):

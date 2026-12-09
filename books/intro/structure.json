@@ -2,7 +2,8 @@
   "front": [
     "title.md",
     "copyright.md",
-    "preface.md"
+    "preface.md",
+    "prelim.md"
   ],
   "parts": [
     {

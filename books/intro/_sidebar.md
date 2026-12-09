@@ -2,6 +2,7 @@
 - [本册首页](/books/intro/README.md)
 
 - [前言](/books/intro/front/preface.md)
+- [预备章　状态空间模型从哪里来](/books/intro/front/prelim.md)
 
 - [第 1 章　三种模型，三种记忆方式](/books/intro/chapters/ch01.md)
 - [第 2 章　一个状态能记住多少](/books/intro/chapters/ch02.md)
