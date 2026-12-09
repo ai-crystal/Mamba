@@ -14,13 +14,13 @@
 
 | 册 | 书名 | 一句话 | 页数 | 在线阅读 | PDF |
 | --- | --- | --- | ---: | --- | --- |
-| 01 | [入门版](books/intro/README.md) | 故事与直觉 | 102 页 | [阅读](books/intro/README.md) | <a href="https://ai-crystal.github.io/Mamba/output/v1-intro.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 01 | [入门版](books/intro/README.md) | 故事与直觉 | 120 页 | [阅读](books/intro/README.md) | <a href="https://ai-crystal.github.io/Mamba/output/v1-intro.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
 | 02 | [专业版](books/pro/README.md) | 理论、算法与实现 | 404 | [阅读](books/pro/README.md) | <a href="https://ai-crystal.github.io/Mamba/output/v2-pro.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
 
 ## 怎么读
 
 - 建议先读入门版建立地图，再按兴趣翻专业版。
-- 想直接看结论：读入门版的第 1、5、9、13 章。
+- 想直接看结论：读入门版的第 1、4、10、11、13、16 章。
 - 要做研究或实现：读专业版的推导、算法与代码。
 
 ## 许可
