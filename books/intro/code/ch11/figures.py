@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CH09 插图：固定权重与按内容选择。"""
+"""CH11 插图：固定权重与按内容选择。"""
 import sys
 from pathlib import Path
 
@@ -44,7 +44,7 @@ def fig_selection():
     ax.tick_params(labelsize=7)
 
     fig.subplots_adjust(hspace=0.22, left=0.06, right=0.98)
-    save(fig, "fig09-01-selection.svg")
+    save(fig, "fig11-01-selection.svg")
 
 
 FIGURES = ["fig_selection"]

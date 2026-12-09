@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CH14 插图：这条线的时间轴。"""
+"""CH16 插图：这条线的时间轴。"""
 import sys
 from pathlib import Path
 
@@ -31,7 +31,7 @@ def fig_timeline():
                 fontsize=8.6, color=INK, weight="bold")
         ax.text(x_line + 3.0, y - 1.4, note, ha="left", va="top",
                 fontsize=7.0, color=MUTED)
-    save(fig, "fig14-01-timeline.svg")
+    save(fig, "fig16-01-timeline.svg")
 
 
 FIGURES = ["fig_timeline"]
