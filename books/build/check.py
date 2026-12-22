@@ -222,33 +222,138 @@ def check_fences(rep: Report, path: Path) -> None:
         rep.err(f"{rel(path)}:{start} 代码块没有闭合")
 
 
-def check_math_escapes(rep: Report, path: Path) -> None:
-    """公式里不能出现“反斜杠 + ASCII 标点”。
+# 公式里会被 marked 当转义吃掉的写法 → 规范写法
+MATH_ESCAPE_FIX = {
+    "\\\\": "\\cr",
+    "\\,": "\\thinspace{}",
+    "\\;": "\\thickspace{}",
+    "\\!": "\\negthinspace{}",
+    "\\{": "\\lbrace{}",
+    "\\}": "\\rbrace{}",
+    "\\|": "\\Vert{}",
+    "\\_": "\\textunderscore{}",
+    "\\%": "把百分号移到公式外（$99$%）",
+    "\\#": "换个说法",
+    "\\&": "换个说法",
+    "\\^": "换个说法",
+    "\\~": "换个说法",
+}
 
-    站点是 marked → KaTeX：marked 会先把 \\, 当转义变成逗号、\\{ 变成左花括号，
-    公式到 KaTeX 手里就已经坏了（PDF 管线不受影响，所以只在站点上出错）。
-    规范写法：\\thinspace{}、\\lbrace{}、\\Vert{}、\\cr、\\textunderscore{}；
-    百分号移到公式外（$99$%）。
+
+def _mask_code(text: str) -> str:
+    """把围栏代码块和行内代码涂成等长空格（保留换行），行号不变。"""
+    out = list(text)
+    pos = 0
+    fence = None
+    for line in text.split("\n"):
+        start, end = pos, pos + len(line)
+        m = re.match(r"^\s*(`{3,})", line)
+        blank = fence is not None
+        if m:
+            ticks = m.group(1)
+            if fence is None:
+                fence, blank = ticks, True
+            elif len(ticks) >= len(fence) and not line.strip()[len(ticks):].strip():
+                fence, blank = None, True
+        if blank:
+            for k in range(start, end):
+                out[k] = " "
+        pos = end + 1
+    masked = "".join(out)
+    return re.sub(r"`[^`\n]*`", lambda m: " " * len(m.group(0)), masked)
+
+
+def _find_unescaped(text: str, ch: str, start: int, end: int) -> int:
+    """在 [start, end) 里找未被反斜杠转义的 ch，找不到返回 -1。"""
+    i = start
+    while True:
+        j = text.find(ch, i, end)
+        if j < 0:
+            return -1
+        if j > 0 and text[j - 1] == "\\":
+            i = j + 1
+            continue
+        return j
+
+
+def iter_math_spans(text: str):
+    """产出 (起始行号, 片段, 是否块级, 是否闭合)。
+
+    `$$...$$` 允许跨行，行内 `$...$` 只在本行内找配对；跳过代码块、行内代码
+    和转义的 \\$。
     """
-    bad_tokens = ["\\\\", "\\,", "\\;", "\\!", "\\{", "\\}", "\\|", "\\_",
-                  "\\%", "\\#", "\\&", "\\^", "\\~"]
+    masked = _mask_code(text)
+    i, n = 0, len(masked)
+    while i < n:
+        c = masked[i]
+        if c == "\\":
+            i += 2
+            continue
+        if masked.startswith("$$", i):
+            line = text.count("\n", 0, i) + 1
+            j = _find_unescaped(masked, "$$", i + 2, n)
+            if j < 0:
+                yield line, text[i:], True, False
+                return
+            yield line, text[i:j + 2], True, True
+            i = j + 2
+            continue
+        if c == "$":
+            line = text.count("\n", 0, i) + 1
+            nl = masked.find("\n", i)
+            end = n if nl < 0 else nl
+            j = _find_unescaped(masked, "$", i + 1, end)
+            if j < 0:
+                yield line, text[i:end], False, False
+                i = end + 1
+                continue
+            yield line, text[i:j + 1], False, True
+            i = j + 1
+            continue
+        i += 1
+
+
+def check_math_escapes(rep: Report, path: Path) -> None:
+    """公式的写法检查（站点路径：marked → KaTeX）。
+
+    marked 会把「反斜杠 + ASCII 标点」当转义吃掉（\\, 变逗号、\\{ 变左花括号、
+    \\\\ 变一个反斜杠），公式到 KaTeX 手里就已经坏了。PDF 管线不受影响，
+    所以这类问题只在站点上出现。扫描包含跨行的 $$ 块（逐行正则会漏掉）。
+
+    另外报三种会让公式整块坏掉的结构问题：公式没闭合、花括号不配对、
+    \\begin/\\end 环境不配对。
+    """
     text = path.read_text(encoding="utf-8")
-    in_fence = False
-    for no, line in enumerate(text.splitlines(), 1):
-        if line.lstrip().startswith("```"):
-            in_fence = not in_fence
+    for line, seg, display, closed in iter_math_spans(text):
+        mark = "$$" if display else "$"
+        if not closed:
+            rep.warn(f"{rel(path)}:{line} 公式没闭合：{mark} 找不到配对的结束符")
             continue
-        if in_fence or "$" not in line:
-            continue
-        segs = re.findall(r"\$\$[^$]+\$\$|\$[^$]+\$", line)
-        for seg in segs:
-            for bad in bad_tokens:
-                if bad in seg:
-                    rep.warn(
-                        f"{rel(path)}:{no} 公式里有 {bad!r}，站点会把反斜杠吃掉；"
-                        "改用 \\thinspace{} / \\lbrace{} / \\Vert{} / \\cr / \\textunderscore{}，"
-                        "百分号移到公式外；可跑 python _private/tools/normalize_math_escapes.py 批量替换")
-                    break
+        body = seg[2:-2] if display else seg[1:-1]
+        for bad, fix in MATH_ESCAPE_FIX.items():
+            off = body.find(bad)
+            if off >= 0:
+                no = line + body.count("\n", 0, off)
+                rep.warn(
+                    f"{rel(path)}:{no} 公式里有 {bad!r}，站点会把反斜杠吃掉；"
+                    f"改用 {fix}；可跑 python _private/tools/normalize_math_escapes.py 批量替换")
+        bare = body.replace("\\{", "").replace("\\}", "")
+        if bare.count("{") != bare.count("}"):
+            rep.warn(f"{rel(path)}:{line} 公式里的花括号不配对"
+                     f"（{bare.count('{')} 个左括号对 {bare.count('}')} 个右括号）")
+        stack: list[str] = []
+        for m in re.finditer(r"\\(begin|end)\s*\{([^{}]*)\}", body):
+            kind, env = m.group(1), m.group(2).strip()
+            if kind == "begin":
+                stack.append(env)
+            elif stack and stack[-1] == env:
+                stack.pop()
+            else:
+                rep.warn(f"{rel(path)}:{line} 公式里的环境不配对：\\end{{{env}}} 对不上")
+                stack = []
+                break
+        if stack:
+            rep.warn(f"{rel(path)}:{line} 公式里的环境没闭合：\\begin{{{stack[-1]}}} 缺 \\end")
 
 
 def check_images(rep: Report, name: str, path: Path) -> None:
